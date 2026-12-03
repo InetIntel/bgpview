@@ -957,6 +957,8 @@ static int collector_process_valid_bgpinfo(routingtables_t *rt, collector_t *c,
                             record->time_sec) != 0) {
         return -1;
       }
+    } else if (elem->type == BGPSTREAM_ELEM_TYPE_END_OF_RIB) {
+      /* BGP End-of-RIB marker (libbgpstream >= 2.4): carries no prefix */
     } else {
       assert(0 && "bgpstream bug: unknown elem type");
     }
